@@ -11,8 +11,8 @@
     <meta property="og:title" content="Entreprise Duval - Couvreur & Rénovation en Normandie">
     <meta property="og:description" content="Experts en travaux de toiture, rénovation complète, restauration de longère et maçonnerie. Devis gratuit au 07 80 22 96 71.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url('/') }}">
-    <meta property="og:image" content="{{ asset('images/photos/logo_ed.png') }}">
+    <meta property="og:url" content="https://duval-entreprise.fr">
+    <meta property="og:image" content="https://duval-entreprise.fr/images/photos/logo_ed.png">
     
     <title>Entreprise Duval - Artisan Couvreur, Rénovation et Restauration à Pacy sur Eure | Toiture, Rénovation, Maçonnerie</title>
     
@@ -21,6 +21,14 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/photos/logo_ed_bleu.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/photos/logo_ed_bleu.png') }}">
 
+    <!-- Autres méta-tags pour SEO -->
+    <link rel="canonical" href="https://duval-entreprise.fr">
+    
+    <!-- Préconnexions DNS pour optimiser les performances -->
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=montserrat:400,500,600,700|open-sans:400,500,600,700" rel="stylesheet" />
@@ -54,12 +62,12 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Entreprise Duval",
-      "image": "{{ asset('images/photos/logo_ed.png') }}",
-      "url": "{{ url('/') }}",
+      "image": "https://duval-entreprise.fr/images/photos/logo_ed.png",
+      "url": "https://duval-entreprise.fr",
       "telephone": "+33780229671",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "6 rue de l'Ardoise",
+        "streetAddress": "",
         "addressLocality": "Pacy-sur-Eure",
         "postalCode": "27120",
         "addressCountry": "FR"
@@ -1181,7 +1189,7 @@
                                 </div>
                                 <div>
                                     <h4 class="text-lg font-medium text-primary mb-1">Adresse</h4>
-                                    <p class="text-gray-600">6 rue de l'Ardoise<br>27120 Pacy-sur-Eure</p>
+                                    <p class="text-gray-600"><br>27120 Pacy-sur-Eure</p>
                                 </div>
                             </div>
                         </div>
@@ -1191,48 +1199,56 @@
                     
                     <!-- Formulaire de contact -->
                     <div class="lg:w-2/3">
-                        <form class="bg-white rounded-xl p-8 shadow-lg">
+                        <!-- Messages de succès/erreur -->
+                        <div id="contactSuccess" class="hidden mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+                            Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.
+                        </div>
+                        <div id="contactError" class="hidden mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+                            Une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer.
+                        </div>
+
+                        <form id="contactForm" class="bg-white rounded-xl p-8 shadow-lg">
                             <h3 class="text-2xl font-semibold text-primary mb-6">Formulaire de contact</h3>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                                 <div>
                                     <label for="firstname" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
-                                    <input type="text" id="firstname" name="firstname" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <input type="text" id="firstname" name="firstname" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black" required>
                                 </div>
                                 
                                 <div>
                                     <label for="lastname" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
-                                    <input type="text" id="lastname" name="lastname" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <input type="text" id="lastname" name="lastname" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black" required>
                                 </div>
                                 
                                 <div>
                                     <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                                    <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black" required>
                                 </div>
                                 
                                 <div>
                                     <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
-                                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black" required>
                                 </div>
                                 
                                 <div class="md:col-span-2">
                                     <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
-                                    <input type="text" id="address" name="address" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <input type="text" id="address" name="address" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black">
                                 </div>
                                 
                                 <div>
                                     <label for="city" class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
-                                    <input type="text" id="city" name="city" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <input type="text" id="city" name="city" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black">
                                 </div>
                                 
                                 <div>
                                     <label for="postal_code" class="block text-sm font-medium text-gray-700 mb-1">Code postal</label>
-                                    <input type="text" id="postal_code" name="postal_code" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <input type="text" id="postal_code" name="postal_code" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black">
                                 </div>
                                 
                                 <div class="md:col-span-2">
                                     <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Service demandé</label>
-                                    <select id="service" name="service" class="w-full px-4 py-2 border border-gray-300 text-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <select id="service" name="service" class="w-full px-4 py-2 border border-gray-300 text-black rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
                                         <option value="">Sélectionnez un service</option>
                                         <option value="toiture">Pose de toiture</option>
                                         <option value="reparation">Réparation de toiture</option>
@@ -1245,7 +1261,7 @@
                                 
                                 <div class="md:col-span-2">
                                     <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Votre message</label>
-                                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required></textarea>
+                                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-black" required></textarea>
                                 </div>
                                 
                                 <div class="md:col-span-2">
@@ -1398,6 +1414,9 @@
     
     <!-- JavaScript pour le formulaire d'avis -->
     <script>
+        // Définir l'URL de base pour les requêtes API
+        const baseUrl = '{{ url("/api/reviews") }}';
+        
         document.addEventListener('DOMContentLoaded', function() {
             // Système d'étoiles
             const stars = document.querySelectorAll('#ratingStars button');
@@ -1442,7 +1461,7 @@
             // Fonction pour afficher plus d'avis
             if (showMoreBtn) {
                 showMoreBtn.addEventListener('click', function() {
-                    fetch('/api/reviews')
+                    fetch(baseUrl)
                         .then(response => response.json())
                         .then(data => {
                             // Afficher tous les avis existants
@@ -1471,7 +1490,7 @@
                     
                     if (name && rating > 0 && comment) {
                         // Envoi des données au serveur via AJAX
-                        fetch('/api/reviews', {
+                        fetch(baseUrl, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -1503,6 +1522,78 @@
                 });
             }
         });
+    </script>
+
+    <!-- JavaScript pour le formulaire de contact -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('contactSuccess');
+        const errorMessage = document.getElementById('contactError');
+
+        // Utilisation de l'URL générée par Laravel
+        const contactUrl = '{{ url("/api/contact") }}';
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Récupération des données du formulaire
+                const formData = new FormData(contactForm);
+                const data = {
+                    firstname: formData.get('firstname'),
+                    lastname: formData.get('lastname'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    address: formData.get('address'),
+                    city: formData.get('city'),
+                    postal_code: formData.get('postal_code'),
+                    service: formData.get('service'),
+                    message: formData.get('message'), // Bien nommé 'message'
+                    recipients: ['duvalthierry860@gmail.com', 'noreply@duval-entreprise.fr']
+                };
+
+                console.log('Données envoyées:', data); // Afficher les données pour debug
+
+                // Envoi des données au serveur
+                fetch(contactUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Afficher le message de succès
+                        successMessage.classList.remove('hidden');
+                        errorMessage.classList.add('hidden');
+                        contactForm.reset();
+                        
+                        // Masquer le message après 5 secondes
+                        setTimeout(() => {
+                            successMessage.classList.add('hidden');
+                        }, 5000);
+                    } else {
+                        return response.json().then(data => { throw new Error(data.error || 'Erreur lors de l\'envoi du message'); });
+                    }
+                })
+                .catch(error => {
+                    // Afficher le message d'erreur
+                    errorMessage.classList.remove('hidden');
+                    successMessage.classList.add('hidden');
+                    errorMessage.textContent = 'Erreur : ' + error.message;
+                    // Masquer le message après 5 secondes
+                    setTimeout(() => {
+                        errorMessage.classList.add('hidden');
+                    }, 5000);
+                    
+                    console.error('Erreur:', error);
+                });
+            });
+        }
+    });
     </script>
 </body>
 </html>

@@ -1,0 +1,24 @@
+[0;1;32m●[0m nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (]8;;file://srv818509/usr/lib/systemd/system/nginx.service\/usr/lib/systemd/system/nginx.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Tue 2025-06-03 11:40:02 UTC; 31min ago
+ Invocation: 967acbca6c534d6b87488ac56ce219d9
+       Docs: ]8;;man:nginx(8)\man:nginx(8)]8;;\
+    Process: 139915 ExecReload=/usr/sbin/nginx -g daemon on; master_process on; -s reload (code=exited, status=0/SUCCESS)
+   Main PID: 136533 (nginx)
+      Tasks: 2[0;38;5;245m (limit: 4647)[0m
+     Memory: 4M (peak: 8.1M)
+        CPU: 138ms
+     CGroup: /system.slice/nginx.service
+             ├─[0;38;5;245m136533 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"[0m
+             └─[0;38;5;245m139917 "nginx: worker process"[0m
+
+Jun 03 11:40:05 srv818509 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Jun 03 12:10:09 srv818509 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [warn] 139915#139915: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/sites-enabled/app.letransporteur3-0.fr:17
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [warn] 139915#139915: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/sites-enabled/app.letransporteur3-0.fr:18
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [warn] 139915#139915: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/sites-enabled/elmdigitalagency.fr:13
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [warn] 139915#139915: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/sites-enabled/elmdigitalagency.fr:14
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [warn] 139915#139915: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/sites-enabled/letransporteur:10
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [warn] 139915#139915: the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/sites-enabled/traamici:10
+Jun 03 12:10:09 srv818509 nginx[139915]: 2025/06/03 12:10:09 [notice] 139915#139915: signal process started
+Jun 03 12:10:09 srv818509 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
